@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2303</title>
+
+<style>
+body {
+    text-align: center;
+    background: linear-gradient(to bottom, #cca9cc);
+    font-family: Arial, sans-serif;
+    margin-top: 100px;
+}
+
+h1 {
+    color: #2f0714;
+    font-size: 48px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+p {
+    color: #555;
+    font-size: 20px;
+}
+button {
+    background: #ff4f8b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+button:hover {
+    opacity: 0.8;
+}
+textarea {
+    font-size: 16px;
+    padding: 5px;
+}
+</style>
+</head>
+
+<body>
+<h1>slm</h1>
+<p>denemesitesi</p>
+
+<h2>Adını seç 💌</h2>
+<select id="nameSelect">
+  <option value="">sec...</option>
+  <option value="Ece">Ece</option>
+  <option value="Dilara">Dilara</option>
+  <option value="Nisa">Nisa</option>
+  <option value="Azra">Azra</option>
+  <option value="Nilsu">Nilsu</option>
+  <option value="Gülbeyaz">Gülbeyaz</option>
+  <option value="Rümeysa">Rümeysa</option>
+  <option value="Tuğçe">Tuğçe</option>
+  <option value="Aycan">Aycan</option>
+  <option value="Berkay">Berkay</option>
+  <option value="Sami">Sami</option>
+  <option value="rabai">Rabia</option>
+</select>
+
+<br><br>
+<input type="password" id="pass" placeholder="Şifreni gir.">
+<br><br>
+<button type="button" onclick="giris()">Devam et</button> 
+
+<p id="uyari" style="color: red;"></p>
+
+<div id="mektup" style="display:none; margin-top: 40px;">
+    <h2>Yazabilirsin 💌</h2>
+    <form action="https://formspree.io/f/xdalwzjb" method="POST" onsubmit="return kontrolForm(this)">
+        <textarea id="text" name="mektup" rows="6" cols="40" placeholder="Yazmak istediklerini yazzz"></textarea>
+        <br><br>
+        <button type="submit">Gönder</button>
+        <p id="sayac"></p>
+    </form>
+</div>
+
+<script>
+// 1️⃣ degiskenler
+const users = {
+    Ece : 'nur',
+    Dilara : 'gavur',
+    Nisa : 'cimcime',
+    Azra : 'kürdo',
+    Nilsu : 'penci',
+    Gülbeyaz : 'ane',
+    Tuğçe : 'tugceabl',
+    Aycan : 'aycanabl',
+    Berkay : 'berkwy',
+    Sami : 'swmi',
+    Rümeysa : 'cnm',
+    rabai : 'rnk'
+};
+
+const nameSelect = document.getElementById('nameSelect');
+const uyari = document.getElementById('uyari');
+const textarea = document.getElementById('text');
+const sayac = document.getElementById('sayac');
+
+// 2️⃣ giris fonksiyonu
+function giris() {
+    const selectedName = nameSelect.value;
+    const password = document.getElementById('pass').value;
+    const expectedPassword = users[selectedName];
+
+    if (password === expectedPassword && selectedName !== "") {
+        uyari.textContent = 'dogru sifre 🎀';
+        uyari.style.color = "green";
+        document.getElementById('mektup').style.display = "block";
+    } else {
+        uyari.textContent = 'yanlis sifre';
+        uyari.style.color = "red";
+        document.getElementById('mektup').style.display = "none";
+    }
+}
+
+// 3️⃣ form gönderim kontrolü
+function kontrolForm(form) {
+    if (textarea.value.length < 250) {
+        alert('250 karakterden az yazamazsın 🤪');
+        return false; // form gönderilmez
+    }
+    alert('Mektubun kaydedildi ve mail olarak gönderildi 🎉');
+    return true; // form gönderilir
+}
+
+// 4️⃣ karakter sayacı
+textarea.addEventListener('input', function() {
+    sayac.textContent = `${textarea.value.length} karakter`;
+});
+</script>
+
+</body>
+</html>
